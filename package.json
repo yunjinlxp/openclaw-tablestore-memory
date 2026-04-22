@@ -1,0 +1,53 @@
+{
+  "name": "@tablestore/openclaw-tablestore-memory",
+  "version": "0.1.2",
+  "description": "OpenClaw memory plugin backed by Alibaba Cloud TableStore memory APIs",
+  "type": "module",
+  "main": "./index.js",
+  "license": "MIT",
+  "author": "tablestore",
+  "files": [
+    "CHANGELOG.md",
+    "index.js",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "keywords": [
+    "openclaw",
+    "plugin",
+    "memory",
+    "tablestore",
+    "alibabacloud",
+    "ots"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node --check ./index.js",
+    "pack:check": "npm pack --dry-run"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.3.23"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@alicloud/credentials": "^2.4.4",
+    "@alicloud/openapi-client": "^0.4.15",
+    "@alicloud/tablestore20201209": "^3.0.0",
+    "@alicloud/tea-util": "^1.4.11",
+    "tablestore": "5.6.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.js"
+    ]
+  }
+}

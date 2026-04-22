@@ -1,0 +1,110 @@
+{
+  "id": "tablestore-mem",
+  "name": "TableStore Memory",
+  "description": "OpenClaw memory plugin backed by TableStore memory APIs.",
+  "kind": "memory",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "endpoint": {
+        "type": "string"
+      },
+      "otsInstanceName": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_-]{1,64}$"
+      },
+      "accessKeyId": {
+        "type": "string"
+      },
+      "accessKeySecret": {
+        "type": "string"
+      },
+      "appId": {
+        "type": "string"
+      },
+      "app_id": {
+        "type": "string"
+      },
+      "tenantId": {
+        "type": "string"
+      },
+      "tenant_id": {
+        "type": "string"
+      },
+      "memoryStoreName": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_]{1,32}$"
+      },
+      "searchTopK": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50
+      },
+      "enableRerank": {
+        "type": "boolean"
+      },
+      "autoCreateMemoryStore": {
+        "type": "boolean"
+      },
+      "writebackEnabled": {
+        "type": "boolean"
+      },
+      "includeScores": {
+        "type": "boolean"
+      },
+      "minQueryLength": {
+        "type": "number",
+        "minimum": 0
+      }
+    }
+  },
+  "uiHints": {
+    "endpoint": {
+      "label": "OTS Endpoint",
+      "help": "Optional TableStore endpoint. If unset, the plugin derives it from the instance name or auto-creates a Beijing instance."
+    },
+    "otsInstanceName": {
+      "label": "OTS Instance Name",
+      "help": "Optional TableStore instance name. If unset, the plugin auto-creates and persists one in Beijing."
+    },
+    "accessKeyId": {
+      "label": "Access Key ID",
+      "help": "TableStore access key id",
+      "sensitive": true
+    },
+    "accessKeySecret": {
+      "label": "Access Key Secret",
+      "help": "TableStore access key secret",
+      "sensitive": true
+    },
+    "memoryStoreName": {
+      "label": "Memory Store Name",
+      "help": "Optional memory store name. Defaults to openclaw_mem."
+    },
+    "searchTopK": {
+      "label": "Search Top K",
+      "help": "How many memories to inject before each turn"
+    },
+    "enableRerank": {
+      "label": "Enable Rerank",
+      "help": "Whether SearchMemories should request reranking"
+    },
+    "autoCreateMemoryStore": {
+      "label": "Auto Create Store",
+      "help": "Create the memory store automatically on first use when missing"
+    },
+    "writebackEnabled": {
+      "label": "Writeback Enabled",
+      "help": "Store turn messages after each successful agent run"
+    },
+    "includeScores": {
+      "label": "Include Scores",
+      "help": "Include result scores in injected context"
+    },
+    "minQueryLength": {
+      "label": "Min Query Length",
+      "help": "Skip automatic retrieval for very short prompts"
+    }
+  }
+}
